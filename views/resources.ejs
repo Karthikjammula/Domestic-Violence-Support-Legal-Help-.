@@ -1,0 +1,37 @@
+
+<%- include('partials/header'); %>
+  <h2>Resources for <%= role.charAt(0).toUpperCase() + role.slice(1) %></h2>
+
+  <% if (resources.length === 0) { %>
+    <p>No resources available yet.</p>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Description</th>
+          <th>Link</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% resources.forEach(r => { %>
+          <tr>
+            <td><%= r.title %></td>
+            <td><%= r.category %></td>
+            <td><%= r.description %></td>
+            <td>
+              <% if (r.link) { %>
+                <a href="<%= r.link %>" target="_blank">Open</a>
+              <% } else { %>
+                -
+              <% } %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+
+  <p><a href="/">Back to Home</a></p>
+<%- include('partials/footer'); %>

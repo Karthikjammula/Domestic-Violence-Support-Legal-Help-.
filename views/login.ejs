@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<h2>Login</h2>
+
+<% if(justRegistered){ %>
+<p style="color:green;">Registration Successful ✔ Login Now</p>
+<% } %>
+
+<% if(error){ %>
+<p style="color:red;"><%= error %></p>
+<% } %>
+
+<form action="/login" method="POST">
+
+    <input type="text" name="username" placeholder="Username" required><br>
+    <input type="password" name="password" placeholder="Password" required><br>
+
+    <label>Captcha → <b><%= captcha %></b></label><br>
+    <input type="text" name="captchaInput" placeholder="Enter Captcha" required><br><br>
+
+    <button type="submit">Login</button>
+
+</form>
+
+<a href="/signup">Create New Account</a>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+
+<%- include('partials/header'); %>
+  <h2><%= title %></h2>
+
+  <% if (requests.length === 0) { %>
+    <p>No requests yet.</p>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr>
+          <th>Victim Name</th>
+          <th>Contact</th>
+          <th>Type</th>
+          <th>Danger Level</th>
+          <th>Description</th>
+          <th>Created At</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% requests.forEach(req => { %>
+          <tr>
+            <td><%= req.name %></td>
+            <td><%= req.contact %></td>
+            <td><%= req.type %></td>
+            <td><%= req.dangerLevel %></td>
+            <td><%= req.description %></td>
+            <td><%= req.createdAt.toLocaleString() %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+
+  <p><a href="/">Back to Home</a></p>
+<%- include('partials/footer'); %>

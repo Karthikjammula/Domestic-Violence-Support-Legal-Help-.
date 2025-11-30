@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<h2>Create Account</h2>
+
+<% if(error){ %>
+    <p style="color:red;"><%= error %></p>
+<% } %>
+
+<form action="/signup" method="POST">
+
+    <input type="text" name="name" placeholder="Full Name" required><br>
+    <input type="number" name="age" placeholder="Age" required><br>
+
+    <select name="gender" required>
+        <option value="">Select Gender</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+    </select><br>
+
+    <input type="text" name="contactNumber" placeholder="Contact Number" required><br>
+    <input type="email" name="email" placeholder="Email" required><br>
+
+    <input type="text" name="username" placeholder="Username" required><br>
+
+    <input type="password" name="password" placeholder="Password (Aaaaaaaa)" required><br>
+    <input type="password" name="confirmPassword" placeholder="Confirm Password" required><br>
+
+
+    <label>Captcha → <b><%= captcha %></b></label><br>
+    <input type="text" name="captchaInput" placeholder="Enter Captcha" required><br><br>
+
+    <button type="submit">Sign Up</button>
+
+</form>
+
+<a href="/login">Already have an account? Login</a>
+
+</body>
+</html>

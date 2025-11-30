@@ -1,0 +1,38 @@
+
+<%- include('partials/header'); %>
+  <h2>Request for Help</h2>
+  <p>Fill this form to connect with counsellors and legal advisors. Your information will be kept confidential.</p>
+
+  <form action="/victim/help" method="POST">
+    <label for="name">Name (or Alias)</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="contact">Safe Contact (phone / email)</label>
+    <input type="text" id="contact" name="contact" required>
+
+    <label for="type">Type of Support Needed</label>
+    <select id="type" name="type" required>
+      <option value="counselling">Counselling / Emotional Support</option>
+      <option value="legal">Legal Advice</option>
+      <option value="emergency">Emergency / Immediate Risk</option>
+    </select>
+
+    <label for="dangerLevel">Danger Level</label>
+    <select id="dangerLevel" name="dangerLevel">
+      <option value="low">Low</option>
+      <option value="medium" selected>Medium</option>
+      <option value="high">High</option>
+    </select>
+
+    <label for="description">Describe your situation (if you feel safe)</label>
+    <textarea id="description" name="description" rows="5" required></textarea>
+
+    <button type="submit">Submit Request</button>
+  </form>
+
+  <% if (message) { %>
+  <div class="message"><%= message %></div>
+  <% } %>
+
+  <p><a href="/">Back to Home</a></p>
+<%- include('partials/footer'); %>

@@ -1,0 +1,62 @@
+
+<%- include('partials/header'); %>
+  <h2>Admin - Manage Resources</h2>
+
+  <form action="/admin/resources" method="POST">
+    <label for="title">Title</label>
+    <input type="text" id="title" name="title" required>
+
+    <label for="category">Category</label>
+    <select id="category" name="category" required>
+      <option value="legal">Legal Rights</option>
+      <option value="health">Health & Mental Health</option>
+      <option value="safety">Safety Planning</option>
+      <option value="counselling">Counselling Support</option>
+    </select>
+
+    <label for="description">Short Description</label>
+    <textarea id="description" name="description" rows="3" required></textarea>
+
+    <label for="link">External Link (optional)</label>
+    <input type="text" id="link" name="link" placeholder="https://...">
+
+    <label for="forRoles">Visible For Roles (comma separated)</label>
+    <input type="text" id="forRoles" name="forRoles" placeholder="victim, counsellor, legal, admin">
+
+    <button type="submit">Add Resource</button>
+  </form>
+
+  <% if (message) { %>
+  <div class="message"><%= message %></div>
+  <% } %>
+
+  <h3>Existing Resources</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Category</th>
+        <th>Visible For</th>
+        <th>Link</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% resources.forEach(r => { %>
+        <tr>
+          <td><%= r.title %></td>
+          <td><%= r.category %></td>
+          <td><%= r.forRoles.join(', ') %></td>
+          <td>
+            <% if (r.link) { %>
+              <a href="<%= r.link %>" target="_blank">Open</a>
+            <% } else { %>
+              -
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+
+  <p><a href="/">Back to Home</a></p>
+<%- include('partials/footer'); %>
